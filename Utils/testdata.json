@@ -1,0 +1,29 @@
+[
+    {
+    "username" : "preethi.medanki@gmail.com",
+    "Password" : "Preethi21#",
+    "productname" : "ZARA COAT 3",
+    "year" : "21",
+    "month" :"08",
+    "c" :"143",
+    "cname" : "preethi",
+    "country" : "Ind",
+    "countryName" : "India"
+    
+},
+
+{
+    "username" : "anshika@gmail.com",
+    "Password" : "Iamking@000",
+    "productname" : "ADIDAS ORIGINAL",
+    "year" : "13",
+    "month" :"10",
+    "c" :"189",
+    "cname" : "anshika",
+    "country" : "Ind",
+    "countryName" : "India"
+    
+}
+
+]
+ 

@@ -1,0 +1,66 @@
+class APIUtils2
+{
+   
+    constructor(apicontext, loginpayload, apiposturl)
+    {
+        this.apicontext = apicontext;
+        this.loginpayload= loginpayload;
+        this.apiposturl = apiposturl;
+        this.token = null;
+    }
+
+ async getToken()
+{
+    const apiresponse = await this.apicontext.post(this.apiposturl,
+        {
+            data:this.loginpayload
+        })
+
+//expect(apiresponse.ok()).toBeTruthy();
+const jsonbody =await  apiresponse.json();
+this.token= jsonbody.token;
+console.log(this.token);
+return this.token;
+
+}
+
+async getFetchEvents()
+{
+   let response ={};
+    response.token = await this.getToken();
+    //Fetch events via API to get a valid event ID
+const fetchresponse = await this.apicontext.get("https://api.eventhub.rahulshettyacademy.com/api/events",
+    {
+        headers:
+        {
+            "Authorization": `Bearer ${this.token}`
+        }
+
+    })
+//expect(fetchresponse.ok()).toBeTruthy();
+const jsonbody1 =await  fetchresponse.json();
+response.eventId= jsonbody1.data[0].id,
+console.log(jsonbody1);
+return response;
+}
+
+async Booking(Orderpayload)
+{
+    // Booking 
+const Booking = await this.apicontext.post("https://api.eventhub.rahulshettyacademy.com/api/bookings",
+    {
+        data: Orderpayload,
+        headers: {
+            "Authorization": `Bearer ${this.token}`
+   }
+    })
+    //expect(Booking.ok()).toBeTruthy();
+    const jsonbody2 =await  Booking.json();
+    let yahooBookingId = jsonbody2.data.id;
+    console.log(yahooBookingId);
+    return yahooBookingId;
+}
+
+}
+
+module.exports = {APIUtils2}
